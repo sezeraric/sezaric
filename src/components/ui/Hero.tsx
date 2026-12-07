@@ -85,6 +85,25 @@ export function Hero({ d }: { d: Dictionary }) {
             {d.meta.tagline}
           </p>
         </div>
+
+        {/* hacked BVR banner — fades in with the rest once the boot completes */}
+        <div
+          className="mt-8 max-w-4xl"
+          style={{
+            opacity: booted ? 1 : 0,
+            transform: booted ? "none" : "translate3d(0,1rem,0)",
+            transition:
+              "opacity .9s cubic-bezier(.16,1,.3,1) .15s, transform .9s cubic-bezier(.16,1,.3,1) .15s",
+          }}
+        >
+          <img
+            src="/hacked-bvr.png"
+            alt="hacked BVR"
+            className="w-full max-w-xl rounded-sm border border-line/60"
+            width={1280}
+            height={720}
+          />
+        </div>
       </div>
 
 
