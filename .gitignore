@@ -42,3 +42,5 @@ next-env.d.ts
 
 # local editor / agent config
 /.claude
+.biz-data.json
+!.env.example

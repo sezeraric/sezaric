@@ -89,3 +89,20 @@ Everything readable is in the DOM above the backdrop, which is `aria-hidden` and
 - `site.linkedin` is percent-encoded to survive the Turkish character in the
   handle — worth clicking once to confirm it resolves.
 - The phone number from the CV is deliberately not on the site.
+
+## /biz — the private couple area
+
+`sezaric.com/biz` is a separate, login-only app for two people: shared calendar
+with date proposals and "both free" days, chat with a "thinking of you" ping,
+Istanbul events (etkinlik.io's public RSS, İstanbul = `sehirIds=40`) and curated
+places with mutual likes, a daily question whose answers unlock once both have
+answered, taste matching (food, film, series, activities, music), zodiac
+compatibility with fight roles and daily warnings from the Moon's real position,
+a shared bucket list, and a "what shall we do" picker. Comments work on all of it.
+
+- Code: `src/app/biz` (pages, API) and `src/lib/biz` (auth, store, data, zodiac).
+- Auth: two accounts in `BIZ_USERS` (scrypt hashes), an HMAC-signed cookie,
+  checked in `src/middleware.ts` and again in every route. Five wrong passwords
+  lock an IP out for 15 minutes. The area is `noindex` and has no sign-up.
+- Data: Upstash Redis over REST in production; `.biz-data.json` locally.
+- Setup: see `.env.example`.
