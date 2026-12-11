@@ -11,11 +11,20 @@ export const SESSION_DAYS = 90;
 
 const enc = new TextEncoder();
 
+/**
+ * BIZ_SECRET if set. Otherwise the key is built from two values that are
+ * already secret: the account list (password hashes) and the Redis token.
+ * HMAC hashes a long key down itself, so concatenating them is enough. A side
+ * effect worth having: changing a password signs both of them out.
+ */
 function secret(): string {
   const s = process.env.BIZ_SECRET;
   if (s && s.length >= 16) return s;
+  const users = process.env.BIZ_USERS?.trim();
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (users && token) return `biz-session|${users}|${token}`;
   if (process.env.NODE_ENV !== "production") return "dev-only-secret-not-for-production";
-  throw new Error("BIZ_SECRET is not set (min 16 chars).");
+  throw new Error("Set BIZ_SECRET, or BIZ_USERS together with the Upstash token.");
 }
 
 function b64url(bytes: ArrayBuffer): string {
